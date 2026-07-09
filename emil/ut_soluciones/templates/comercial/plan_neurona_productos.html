@@ -1,0 +1,278 @@
+{% extends 'emil/base_emil.html' %}
+{% load static %}
+
+{% block title %}Productos - Plan Neurona - EMIL{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'emil/plan_neurona_grid.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'emil:portal' %}">Portal EMIL</a></li>
+            <li class="breadcrumb-item"><a href="/soluciones/comercial/plan-neurona/">Plan Neurona</a></li>
+            <li class="breadcrumb-item active">Productos</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="hero-plan-neurona mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <div class="role-icon">📦</div>
+                </div>
+                <div class="col-md-10">
+                    <h1 class="display-4 fw-bold text-violeta">Catálogo de Productos</h1>
+                    <p class="lead">Todos los productos disponibles en el Plan Neurona</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información de Página -->
+    <div class="alert alert-violeta mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <strong>📄 Página {{ pagina_actual|default:"1" }}</strong> - 16 productos por página
+            </div>
+            <div class="col-md-6 text-end">
+                <span class="badge badge-violeta">Total: {{ total_productos|default:"0" }} productos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid de Productos 4x4 -->
+    <div class="section-card">
+        <!-- Fila A -->
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">A1</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto A1</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición A1.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">A2</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto A2</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición A2.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">A3</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto A3</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición A3.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">A4</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto A4</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición A4.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fila B -->
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">B1</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto B1</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición B1.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">B2</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto B2</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición B2.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">B3</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto B3</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición B3.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">B4</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto B4</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición B4.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fila C -->
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">C1</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto C1</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición C1.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">C2</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto C2</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición C2.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">C3</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto C3</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición C3.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">C4</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto C4</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición C4.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fila D -->
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">D1</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto D1</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición D1.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">D2</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto D2</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición D2.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">D3</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto D3</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición D3.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">D4</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto D4</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición D4.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paginación -->
+    <div class="paginacion-productos">
+        <h6 class="mb-3">📄 Navegación de Páginas</h6>
+        <div class="d-flex justify-content-center flex-wrap">
+            <a href="#" class="btn-pagina">← Anterior</a>
+            <a href="#" class="btn-pagina active">1</a>
+            <a href="#" class="btn-pagina">2</a>
+            <a href="#" class="btn-pagina">3</a>
+            <span class="mx-2">...</span>
+            <a href="#" class="btn-pagina">Siguiente →</a>
+        </div>
+        <div class="mt-3 text-muted">
+            <small>Mostrando 16 productos de {{ total_productos|default:"0" }} totales</small>
+        </div>
+    </div>
+
+    <!-- Botón de regreso -->
+    <div class="text-center mt-4">
+        <a href="/soluciones/comercial/plan-neurona/" class="btn btn-outline-secondary">
+            ← Volver al Plan Neurona
+        </a>
+    </div>
+</div>
+{% endblock %}

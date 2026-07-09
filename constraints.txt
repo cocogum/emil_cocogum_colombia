@@ -1,0 +1,5 @@
+# Constraints para sincronizar versiones en todos los entornos
+# Python 3.13.7 (definido a nivel de runtime/imagen)
+# PostgreSQL 17.5 (definido a nivel de servidor/imagen)
+
+Django==5.2.5

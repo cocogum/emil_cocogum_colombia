@@ -1,0 +1,100 @@
+.{% extends 'emil/base_emil.html' %}
+{% load static %}
+
+{% block title %}Tienda Virtual - EMIL {{ emil_nombre }}{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'emil/portal_emil.css' %}" rel="stylesheet" />
+<link href="{% static 'emil/plan_neurona_grid.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="hero-plan-neurona mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <div style="font-size: 5rem;">🏪</div>
+                </div>
+                <div class="col-md-10">
+                    <h1 class="display-4 fw-bold text-violeta">Tienda Virtual</h1>
+                    <p class="lead">Catálogo de productos y servicios comunitarios</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categorías de la Tienda Virtual -->
+    {% if ccv_categorias %}
+    <section class="mb-5">
+        <h2 class="text-center mb-4 text-violeta"><strong>Categorías Disponibles</strong></h2>
+        <p class="text-center mb-4">Explora nuestros productos y servicios organizados por categorías</p>
+        <div class="row">
+            {% for categoria in ccv_categorias %}
+            <div class="col-md-4 col-sm-6 mb-4">
+                <a href="/soluciones/comercial/tienda/{{ categoria.slug }}/" class="text-decoration-none">
+                    <div class="role-card" style="border-color: {{ categoria.color|default:'#c8a6ff' }};">
+                        <div class="role-icon">
+                            {% if categoria.icono %}
+                                <img src="{% static categoria.icono %}" alt="{{ categoria.nombre }}" style="width: 80px; height: auto;">
+                            {% else %}
+                                <span style="font-size: 3rem;">📦</span>
+                            {% endif %}
+                        </div>
+                        <h3 class="role-title">{{ categoria.nombre }}</h3>
+                        <p class="role-description">{{ categoria.descripcion|default:'Productos y servicios de esta categoría' }}</p>
+                        <div class="btn btn-role" style="background: {{ categoria.color|default:'#c8a6ff' }}; color: white;">
+                            Ver Categoría
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Acciones rápidas -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="stat-card" style="background: linear-gradient(135deg, #f3e9ff 0%, #e8d5ff 100%);">
+                <div class="stat-icon">
+                    <img src="{% static 'images/iconos/neurona.webp' %}" alt="Plan Neurona" style="width: 60px; height: auto;">
+                </div>
+                <h3 class="stat-title">Plan Neurona</h3>
+                <p class="stat-description">Sistema inteligente de planificación productiva y comercialización</p>
+                <a href="/soluciones/comercial/plan-neurona/" class="btn btn-role" style="background: #6b3fbf; color: white;">
+                    Ir a Plan Neurona
+                </a>
+            </div>
+        </div>
+
+        {% if emprodem_anuncios_url %}
+        <div class="col-md-6 mb-4">
+            <div class="stat-card" style="background: linear-gradient(135deg, #fff3e9 0%, #ffe8d5 100%);">
+                <div class="stat-icon" style="font-size: 3rem;">📢</div>
+                <h3 class="stat-title">Solicitar Anuncio</h3>
+                <p class="stat-description">Publica tus productos o servicios en la EMPRODEM</p>
+                <a href="{{ emprodem_anuncios_url }}" class="btn btn-role" style="background: #d9534f; color: white;">
+                    Publicar Anuncio
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Información adicional -->
+    <div class="alert alert-info mt-5">
+        <h5>ℹ️ Acerca de la Tienda Virtual</h5>
+        <p class="mb-0">La Tienda Virtual es el espacio digital donde la comunidad puede ofrecer y adquirir productos y servicios locales, fortaleciendo la economía comunitaria y eliminando intermediarios innecesarios.</p>
+    </div>
+
+    <!-- Botón de regreso -->
+    <div class="text-center mt-4 mb-5">
+        <a href="{% url 'emil:portal' %}" class="btn btn-outline-secondary">
+            ← Volver al Portal EMIL
+        </a>
+    </div>
+</div>
+{% endblock %}

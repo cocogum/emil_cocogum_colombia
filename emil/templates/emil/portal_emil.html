@@ -1,0 +1,196 @@
+{% extends 'emil/base_emil.html' %}
+{% load static %}
+
+{% block title %}EMIL · Portal Comunitario{% endblock %}
+{% block hero_title %}{{ emil_nombre|default:"EMIL" }}{% endblock %}
+{% block hero_subtitle %}<span class="hero-subtitle-pill">Empresa para la Manufactura, Integración y Logística</span>{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'emil/portal_emil.css' %}" />
+{% endblock %}
+
+{% block content %}
+<section class="ut-section">
+    <h2><span class="section-icon" aria-hidden="true">🏢</span> Unidades de Trabajo (UT) de la EMIL</h2>
+    <p class="portal-intro">La EMIL organiza su operación en tres Unidades de Trabajo. Cada una tiene tres secciones que describen su función principal dentro de la comunidad.</p>
+    <div class="ut-grid">
+        <article class="ut-card">
+            <header>
+                <div class="card-icon" aria-hidden="true">📋</div>
+                <div class="header-content">
+                    <h3>UT_Administracion</h3>
+                    <p>Gestión institucional y soporte comunitario.</p>
+                </div>
+            </header>
+            <div class="ut-subgrid">
+                <a class="ut-subcard ut-subcard-link" href="/administracion/control-cuentas/">
+                    <div class="subcard-icon" aria-hidden="true">💰</div>
+                    <h4>Control de Cuentas</h4>
+                    <p>Presupuesto, seguimiento financiero y control interno.</p>
+                </a>
+                <a class="ut-subcard ut-subcard-link" href="/administracion/coordinacion-gestion-social/">
+                    <div class="subcard-icon" aria-hidden="true">👥</div>
+                    <h4>Coordinación y Gestión Social</h4>
+                    <p>Relación comunitaria, procesos sociales y acompañamiento.</p>
+                </a>
+                <a class="ut-subcard ut-subcard-link" href="/administracion/administracion-general/">
+                    <div class="subcard-icon" aria-hidden="true">⚙️</div>
+                    <h4>Administración General</h4>
+                    <p>Dirección operativa, normativa y gestión institucional.</p>
+                </a>
+            </div>
+        </article>
+
+        <article class="ut-card">
+            <header>
+                <div class="card-icon" aria-hidden="true">🏭</div>
+                <div class="header-content">
+                    <h3>UT_Produccion</h3>
+                    <p>Planeación y operación productiva local.</p>
+                </div>
+            </header>
+            <div class="ut-subgrid">
+                <a class="ut-subcard ut-subcard-link" href="/produccion/coordinacion/">
+                    <div class="subcard-icon" aria-hidden="true">📊</div>
+                    <h4>Coordinación</h4>
+                    <p>Planificación, metas y control de producción.</p>
+                </a>
+                <a class="ut-subcard ut-subcard-link" href="/produccion/recursos-humanos/">
+                    <div class="subcard-icon" aria-hidden="true">👷</div>
+                    <h4>Recursos Humanos</h4>
+                    <p>Equipo humano, turnos y apoyo operativo.</p>
+                </a>
+                <a class="ut-subcard ut-subcard-link" href="/produccion/proyectos-id/">
+                    <div class="subcard-icon" aria-hidden="true">🔬</div>
+                    <h4>Proyectos + I+D</h4>
+                    <p>Innovación, mejora continua y transferencia técnica.</p>
+                </a>
+            </div>
+        </article>
+
+        <article class="ut-card">
+            <header>
+                <div class="card-icon" aria-hidden="true">🎯</div>
+                <div class="header-content">
+                    <h3>UT_Soluciones</h3>
+                    <p>Comercialización y soluciones integrales.</p>
+                </div>
+            </header>
+            <div class="ut-subgrid">
+                <a class="ut-subcard ut-subcard-link" href="/soluciones/umss/">
+                    <div class="subcard-icon" aria-hidden="true">🔧</div>
+                    <h4>UMSS</h4>
+                    <p>Unidad Múltiple para Soluciones y Servicios.</p>
+                </a>
+                <a class="ut-subcard ut-subcard-link" href="/soluciones/coordinacion-soluciones/">
+                    <div class="subcard-icon" aria-hidden="true">🔗</div>
+                    <h4>Coordinación de Soluciones</h4>
+                    <p>Articulación de soluciones y seguimiento comunitario.</p>
+                </a>
+                <a class="ut-subcard ut-subcard-link" href="/soluciones/centro-soluciones/">
+                    <div class="subcard-icon" aria-hidden="true">🏪</div>
+                    <h4>Centro de Soluciones</h4>
+                    <p>Servicios integrales y soporte especializado.</p>
+                </a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="comercial-section">
+    <h2><span class="section-icon" aria-hidden="true">�</span> CCV de la EMIL</h2>
+    <p class="portal-intro">Centro Comercial Virtual: Plan Neurona, Tienda Virtual y Centro de Negocios.</p>
+    <div class="comercial-grid">
+        <a class="comercial-card comercial-plan" href="/soluciones/comercial/plan-neurona/">
+            <div class="card-icon" aria-hidden="true">
+                <img src="{% static 'images/iconos/neurona.webp' %}" alt="Plan Neurona" style="width: 60px; height: auto;">
+            </div>
+            <h3>Plan Neurona</h3>
+            <p>Planificación productiva y coordinación inteligente de la EMIL.</p>
+            <span class="comercial-link">Ingresar</span>
+        </a>
+        <a class="comercial-card comercial-ccv" href="{% url 'emil:centro-comercial-virtual' %}">
+            <div class="card-icon" aria-hidden="true">🏪</div>
+            <h3>Tienda Virtual</h3>
+            <p>Catálogo y vitrinas digitales para productos y servicios comunitarios.</p>
+            <span class="comercial-link">Ingresar</span>
+        </a>
+        <a class="comercial-card comercial-negocios" href="{% url 'emil:centro-negocios' %}">
+            <div class="card-icon" aria-hidden="true">💼</div>
+            <h3>Centro de Negocios</h3>
+            <p>Oportunidades comerciales y alianzas estratégicas.</p>
+            <span class="comercial-link">Ingresar</span>
+        </a>
+    </div>
+</section>
+
+<section class="umac-section">
+    <h2><span class="section-icon" aria-hidden="true">🏛️</span> UMAC por Áreas</h2>
+    <p class="portal-intro">Diferenciamos la atención UMAC en tres líneas: comercial, técnica y comunal.</p>
+    <div class="umac-grid">
+        <a class="umac-card umac-comercial" href="/umac/comercial/?codigo_emil={{ codigo_emil|default:'' }}">
+            <div class="card-icon" aria-hidden="true">📈</div>
+            <h3>UMAC Comercial</h3>
+            <p>Impulso de negocios, ventas y articulación de mercado.</p>
+            <span class="comercial-link">Ingresar</span>
+        </a>
+        <a class="umac-card umac-tecnica" href="/umac/tecnica/?codigo_emil={{ codigo_emil|default:'' }}">
+            <div class="card-icon" aria-hidden="true">🛠️</div>
+            <h3>UMAC Técnica</h3>
+            <p>Soporte técnico, procesos productivos y mejora continua.</p>
+            <span class="comercial-link">Ingresar</span>
+        </a>
+        <a class="umac-card umac-comunal" href="/umac/comunal/?codigo_emil={{ codigo_emil|default:'' }}">
+            <div class="card-icon" aria-hidden="true">🤝</div>
+            <h3>UMAC Comunal</h3>
+            <p>Atención comunitaria, participación y gestión social.</p>
+            <span class="comercial-link">Ingresar</span>
+        </a>
+    </div>
+</section>
+
+<section class="portal-registros" id="registros">
+    <h2><span class="section-icon" aria-hidden="true">📝</span> Formularios de Registro</h2>
+    <p class="portal-intro">Selecciona el tipo de registro que deseas realizar.</p>
+
+    <div class="registros-grid">
+        <article class="registro-card registro-emil">
+            <div class="card-icon" aria-hidden="true">🏘️</div>
+            <header>
+                <h3>Crear Nueva EMIL</h3>
+            </header>
+            <p>
+                <strong>¿Quieres formar una nueva comunidad EMIL?</strong>
+                Registra tu comunidad con su Junta Directiva y comienza a organizar tu EMIL.
+            </p>
+            <div class="registro-note">
+                <small>
+                    Se requiere información de la Asamblea General y los 9 miembros de la Junta Directiva.
+                </small>
+            </div>
+            <a class="registro-btn" href="{{ emil_registro_url|default:'#' }}">Registrar Nueva EMIL</a>
+        </article>
+
+        <article class="registro-card registro-efam">
+            <div class="card-icon" aria-hidden="true">👨‍👩‍👧‍👦</div>
+            <header>
+                <h3>Registrar Nueva Familia (EFAM)</h3>
+            </header>
+            <p>
+                <strong>¿Eres una familia de la comunidad?</strong> Inscríbete aquí para formar parte de la EMIL.
+                Al registrarte, tu familia se convierte en una Empresa Familiar (EFAM).
+            </p>
+            <div class="registro-note">
+                <small>
+                    El sistema asignará automáticamente los códigos de identificación para tu familia.
+                </small>
+            </div>
+            <a class="registro-btn" href="{{ efam_registro_url|default:'#' }}">Inscribir Mi Familia (EFAM)</a>
+        </article>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'emil/portal_emil.js' %}" defer></script>
+{% endblock %}

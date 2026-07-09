@@ -1,0 +1,68 @@
+{% extends 'emil/base_emil.html' %}
+{% load static %}
+
+{% block title %}Productores - Plan Neurona - EMIL{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'emil/plan_neurona_grid.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'emil:portal' %}">Portal EMIL</a></li>
+            <li class="breadcrumb-item"><a href="/soluciones/comercial/plan-neurona/">Plan Neurona</a></li>
+            <li class="breadcrumb-item active">Productores</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="hero-plan-neurona mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <div class="role-icon">👨‍🌾</div>
+                </div>
+                <div class="col-md-10">
+                    <h1 class="display-4 fw-bold text-violeta">Productores Plan Neurona</h1>
+                    <p class="lead">Proveedores y oferentes de la comunidad</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listado de Productores -->
+    <div class="row">
+        {% for productor in productores %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="role-card role-productor">
+                <div class="role-icon" style="font-size: 3rem;">👨‍🌾</div>
+                <h3 class="role-title">{{ productor.nombre|default:"Productor" }}</h3>
+                <p class="role-description">{{ productor.descripcion|default:"Productor del Plan Neurona" }}</p>
+                <div class="text-muted mb-3">
+                    <small>📦 {{ productor.total_productos|default:"0" }} productos</small><br>
+                    <small>📧 {{ productor.email|default:"N/A" }}</small>
+                </div>
+                <a href="#" class="btn btn-role btn-productor">Ver Productos</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <h4>No hay productores registrados aún</h4>
+                <p>Pronto se agregarán productores para esta comunidad.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Botón de regreso -->
+    <div class="text-center mt-4">
+        <a href="/soluciones/comercial/plan-neurona/" class="btn btn-outline-secondary">
+            ← Volver al Plan Neurona
+        </a>
+    </div>
+</div>
+{% endblock %}

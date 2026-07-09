@@ -1,0 +1,22 @@
+{% extends "emil/base_emil.html" %}
+
+{% block title %}Dashboard - EMIL{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2>Bienvenido, {{ usuario.get_full_name|default:usuario.username }}</h2>
+  <p class="text-muted">Tipo de participación: {{ usuario.get_tipo_usuario_display }}</p>
+
+  <div class="list-group" style="max-width: 480px;">
+    <a class="list-group-item list-group-item-action" href="{% url 'usuarios_web:perfil' %}">
+      Mi perfil y biometría (passkeys)
+    </a>
+    <a class="list-group-item list-group-item-action" href="{% url 'usuarios_web:vavir_dashboard' %}">
+      Mis VAVIR
+    </a>
+    <a class="list-group-item list-group-item-action text-danger" href="{% url 'usuarios_web:logout' %}">
+      Cerrar sesión
+    </a>
+  </div>
+</div>
+{% endblock %}

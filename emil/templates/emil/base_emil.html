@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>{% block title %}EMIL · Portal Comunitario{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'emil/base_emil.css' %}" />
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <img src="{% static 'images/logos/emil.fw.webp' %}" alt="EMIL" class="brand-logo" />
+                <div class="brand-text">
+                    {% if emprodem_portal_url %}
+                        <div class="brand-title"><a href="{{ emprodem_portal_url }}" style="color: inherit; text-decoration: none;" title="Regresar a EMPRODEM">EMPRODEM {{ emprodem_nombre|default:"" }}</a></div>
+                    {% else %}
+                        <div class="brand-title">EMPRODEM {{ emprodem_nombre|default:"" }}</div>
+                    {% endif %}
+                    <div class="brand-subtitle">{{ emil_nombre|default:"EMIL de la comunidad" }}</div>
+                </div>
+            </div>
+            <nav aria-label="Menú principal EMIL" class="main-nav">
+                <ul>
+                    <li><a href="/" title="Portal EMIL"><span aria-hidden="true">🏠</span> <span class="nav-text">Portal</span></a></li>
+                    <li><a href="/administracion/" title="Unidad de Trabajo Administración"><span class="nav-text">UT Administración</span></a></li>
+                    <li><a href="/produccion/" title="Unidad de Trabajo Producción"><span class="nav-text">UT Producción</span></a></li>
+                    <li><a href="/soluciones/" title="Unidad de Trabajo Soluciones"><span class="nav-text">UT Soluciones</span></a></li>
+                    <li><a href="/centro-comercial-virtual/" title="Centro Comercial Virtual"><span class="nav-text">CCV</span></a></li>
+                    <li><a href="/umac/" title="Unidad Municipal de Atención Comunitaria"><span class="nav-text">UMAC</span></a></li>
+                    <li><a href="/admin/" title="Administración del Sistema" style="color: #ff9800;"><span aria-hidden="true">⚙️</span> <span class="nav-text">Admin</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" style="background-image: url('{% static 'images/fotos/salamina.webp' %}');">
+        <div class="hero-content">
+            <h2>{% block hero_title %}Portal EMIL{% endblock %}</h2>
+            <p>{% block hero_subtitle %}Conecta la comunidad con la gestión municipal y regional de la EMIL.{% endblock %}</p>
+        </div>
+    </section>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                {% if cocogum_url %}
+                    <div class="footer-title">
+                        <a href="{{ cocogum_url }}" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 8px;" title="Ir a COCOGUM Colombia">
+                            <img src="{% static 'images/logos/logococogum35.webp' %}" alt="COCOGUM" style="height: 35px; vertical-align: middle;" />
+                            COCOGUM Colombia
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="footer-title" style="display: flex; align-items: center; gap: 8px;">
+                        <img src="{% static 'images/logos/logococogum35.webp' %}" alt="COCOGUM" style="height: 35px; vertical-align: middle;" />
+                        COCOGUM Colombia
+                    </div>
+                {% endif %}
+                <small>COCOGUM Colombia - Sistema de Gestión Comunitaria</small><br />
+                <small>Ecosistema Empresarial Integrado</small>
+            </div>
+            <div>
+                <div class="footer-title">Enfoque</div>
+                <small>Promoviendo el desarrollo sostenible de Familias (EFAM), Comunidades (EMIL) y Municipios (EMPRODEM)</small>
+            </div>
+            <div>
+                <div class="footer-title">Contacto</div>
+                <small>info@cocogum.com</small><br />
+                <small>Colombia</small>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© {% now "Y" %} COCOGUM. Todos los derechos reservados.</div>
+            <div>Trace ID: {{ trace_id|default:"-" }}</div>
+        </div>
+    </footer>
+
+    <script src="{% static 'emil/base_emil.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

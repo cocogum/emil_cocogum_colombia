@@ -1,0 +1,35 @@
+{% extends "emil/base_emil.html" %}
+
+{% block title %}Mis VAVIR - EMIL{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2>Mis VAVIR</h2>
+
+  {% if not puede_usar_vavir %}
+    <div class="alert alert-warning">
+      Tu cuenta aún no tiene habilitado el uso de VAVIR (afiliado_id: {{ afiliado_id }}).
+      Contacta al administrador de tu EMIL/EMPRODEM.
+    </div>
+  {% else %}
+    <p class="fs-4">Balance actual: <strong>{{ balance_vavir }} VAVIR</strong></p>
+
+    <table class="table table-striped">
+      <thead>
+        <tr><th>Fecha</th><th>Tipo</th><th>Monto</th></tr>
+      </thead>
+      <tbody>
+        {% for t in transacciones %}
+          <tr>
+            <td>{{ t.fecha }}</td>
+            <td>{{ t.tipo }}</td>
+            <td>{{ t.monto }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3">Aún no tienes transacciones.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+{% endblock %}

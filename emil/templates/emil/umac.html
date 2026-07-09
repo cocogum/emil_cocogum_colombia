@@ -1,0 +1,34 @@
+{% extends 'emil/base_emil.html' %}
+
+{% block title %}EMIL · UMAC{% endblock %}
+{% block hero_title %}UMAC{% endblock %}
+{% block hero_subtitle %}<span class="hero-subtitle-pill">Unidad Municipal de Atención Comunitaria</span>{% endblock %}
+
+{% block content %}
+<section>
+    <h2>UMAC por Áreas</h2>
+    <p>Selecciona la línea de atención que deseas consultar.</p>
+    <div class="umac-grid">
+        <a class="umac-card umac-comercial" href="/umac/comercial/?codigo_emil={{ codigo_emil|default:'' }}">
+            <h3>UMAC Comercial</h3>
+            <p>Negocios, mercado local y articulación comercial.</p>
+            <span class="comercial-link">Ingresar</span>
+        </a>
+        <a class="umac-card umac-tecnica" href="/umac/tecnica/?codigo_emil={{ codigo_emil|default:'' }}">
+            <h3>UMAC Técnica</h3>
+            <p>Soporte técnico, procesos y asistencia productiva.</p>
+            <span class="comercial-link">Ingresar</span>
+        </a>
+        <a class="umac-card umac-comunal" href="/umac/comunal/?codigo_emil={{ codigo_emil|default:'' }}">
+            <h3>UMAC Comunal</h3>
+            <p>Atención comunitaria, participación y gestión social.</p>
+            <span class="comercial-link">Ingresar</span>
+        </a>
+    </div>
+
+    <div class="registro-note" style="margin-top: 24px;">
+        <small>¿Quieres ver la UMAC a nivel municipal?</small>
+    </div>
+    <a class="registro-btn" href="{{ emprodem_umac_url|default:'#' }}">Ir a UMAC de la EMPRODEM</a>
+</section>
+{% endblock %}

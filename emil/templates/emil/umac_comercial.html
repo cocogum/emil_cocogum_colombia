@@ -1,0 +1,16 @@
+{% extends 'emil/base_emil.html' %}
+
+{% block title %}EMIL · UMAC Comercial{% endblock %}
+{% block hero_title %}UMAC Comercial{% endblock %}
+{% block hero_subtitle %}<span class="hero-subtitle-pill">Atención comercial y mercado local</span>{% endblock %}
+
+{% block content %}
+<section>
+    <h2>UMAC Comercial</h2>
+    <p>Gestión de oportunidades comerciales, ventas y articulación de mercado.</p>
+    <div class="registro-note">
+        <small>Próximamente se listarán los anuncios y servicios comerciales de la EMIL.</small>
+    </div>
+    <a class="registro-btn" href="{{ emprodem_umac_url|default:'#' }}">Ir a UMAC de la EMPRODEM</a>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'emil/base_emil.html' %}
+
+{% block title %}EMIL · UMAC Comunal{% endblock %}
+{% block hero_title %}UMAC Comunal{% endblock %}
+{% block hero_subtitle %}<span class="hero-subtitle-pill">Atención comunitaria y gestión social</span>{% endblock %}
+
+{% block content %}
+<section>
+    <h2>UMAC Comunal</h2>
+    <p>Participación comunitaria, gestión social y acompañamiento territorial.</p>
+    <div class="registro-note">
+        <small>Próximamente se listarán los anuncios y servicios comunitarios de la EMIL.</small>
+    </div>
+    <a class="registro-btn" href="{{ emprodem_umac_url|default:'#' }}">Ir a UMAC de la EMPRODEM</a>
+</section>
+{% endblock %}

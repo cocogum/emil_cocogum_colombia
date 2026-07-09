@@ -1,0 +1,183 @@
+{% extends 'emil/base_emil.html' %}
+{% load static %}
+
+{% block title %}{{ categoria_nombre }} - Tienda Virtual EMIL{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'emil/portal_emil.css' %}" rel="stylesheet" />
+<link href="{% static 'emil/plan_neurona_grid.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="hero-plan-neurona mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    {% if categoria_icono %}
+                        <img src="{% static categoria_icono %}" alt="{{ categoria_nombre }}" style="width: 100px; height: auto;">
+                    {% else %}
+                        <div style="font-size: 5rem;">🏪</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-10">
+                    <h1 class="display-4 fw-bold text-violeta">{{ categoria_nombre }}</h1>
+                    <p class="lead">Productos y servicios de {{ categoria_nombre|lower }}</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'emil:portal' %}">Portal EMIL</a></li>
+                            <li class="breadcrumb-item"><a href="{% url 'emil:centro-comercial-virtual' %}">Tienda Virtual</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ categoria_nombre }}</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anuncios de la Categoría -->
+    <section class="mb-5">
+        <h2 class="text-center mb-4 text-violeta"><strong>Anuncios Disponibles</strong></h2>
+        
+        {% if anuncios %}
+        <div class="row">
+            {% for anuncio in anuncios %}
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="producto-card">
+                    {% if anuncio.imagen %}
+                    <img src="{{ anuncio.imagen.url }}" alt="{{ anuncio.titulo }}" class="producto-imagen">
+                    {% else %}
+                    <div class="producto-imagen-placeholder">
+                        <span style="font-size: 3rem;">📦</span>
+                    </div>
+                    {% endif %}
+                    <div class="producto-info">
+                        <h3 class="producto-titulo">{{ anuncio.titulo }}</h3>
+                        <p class="producto-descripcion">{{ anuncio.descripcion|truncatewords:20 }}</p>
+                        {% if anuncio.precio %}
+                        <p class="producto-precio">${{ anuncio.precio|floatformat:0 }}</p>
+                        {% endif %}
+                        <div class="producto-meta">
+                            <small class="text-muted">
+                                <i class="bi bi-person"></i> {{ anuncio.anunciante }}
+                            </small>
+                        </div>
+                        <a href="#" class="btn btn-role mt-2" style="background: #6b3fbf; color: white; width: 100%;">
+                            Ver Detalle
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Paginación -->
+        {% if is_paginated %}
+        <nav aria-label="Paginación de anuncios">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+                </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="alert alert-info text-center">
+            <h5>📭 Aún no hay anuncios en esta categoría</h5>
+            <p class="mb-0">Próximamente encontrarás productos y servicios de {{ categoria_nombre|lower }}.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- Botón de regreso -->
+    <div class="text-center mt-4 mb-5">
+        <a href="{% url 'emil:centro-comercial-virtual' %}" class="btn btn-outline-secondary">
+            ← Volver a Tienda Virtual
+        </a>
+    </div>
+</div>
+
+<style>
+.producto-card {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(107, 63, 191, 0.15);
+    border-color: #c8a6ff;
+}
+
+.producto-imagen {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.producto-imagen-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #f3e9ff 0%, #e8d5ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.producto-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto-titulo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #6b3fbf;
+    margin-bottom: 10px;
+}
+
+.producto-descripcion {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+    flex-grow: 1;
+}
+
+.producto-precio {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c5f2d;
+    margin-bottom: 10px;
+}
+
+.producto-meta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #e0e0e0;
+}
+</style>
+{% endblock %}

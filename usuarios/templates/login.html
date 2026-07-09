@@ -1,0 +1,110 @@
+{% extends "emil/base_emil.html" %}
+
+{% block title %}Iniciar sesión - EMIL{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 480px;">
+  <h2>Iniciar sesión</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-info{% endif %}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Usuario, email o celular</label>
+      <input type="text" name="username" id="login-identifier" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Contraseña</label>
+      <input type="password" name="password" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+  </form>
+
+  <div class="text-center my-3">— o —</div>
+
+  <button type="button" id="btn-passkey-login" class="btn btn-outline-secondary w-100">
+    Ingresar con huella / Face ID / Windows Hello
+  </button>
+  <div id="passkey-login-error" class="alert alert-danger mt-2 d-none"></div>
+</div>
+
+<script>
+function b64urlToBuffer(value) {
+  const padded = value.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - value.length % 4) % 4);
+  const raw = atob(padded);
+  const buffer = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) buffer[i] = raw.charCodeAt(i);
+  return buffer.buffer;
+}
+
+function bufferToB64url(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let str = '';
+  for (const b of bytes) str += String.fromCharCode(b);
+  return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function getCookie(name) {
+  const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+  return match ? decodeURIComponent(match[2]) : '';
+}
+
+document.getElementById('btn-passkey-login').addEventListener('click', async () => {
+  const errorBox = document.getElementById('passkey-login-error');
+  errorBox.classList.add('d-none');
+  const identifier = document.getElementById('login-identifier').value.trim();
+  if (!identifier) {
+    errorBox.textContent = 'Escribe tu usuario, email o celular arriba antes de usar biometría.';
+    errorBox.classList.remove('d-none');
+    return;
+  }
+  try {
+    const csrftoken = getCookie('csrftoken');
+    const optsResp = await fetch("{% url 'usuarios_web:passkey_auth_options' %}", {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrftoken},
+      body: JSON.stringify({identifier}),
+    });
+    const opts = await optsResp.json();
+    if (!optsResp.ok) throw new Error(opts.error || 'No se pudo iniciar la verificación biométrica.');
+
+    const publicKey = {
+      ...opts,
+      challenge: b64urlToBuffer(opts.challenge),
+      allowCredentials: (opts.allowCredentials || []).map((c) => ({...c, id: b64urlToBuffer(c.id)})),
+    };
+    const assertion = await navigator.credentials.get({publicKey});
+
+    const payload = {
+      id: assertion.id,
+      rawId: bufferToB64url(assertion.rawId),
+      type: assertion.type,
+      response: {
+        clientDataJSON: bufferToB64url(assertion.response.clientDataJSON),
+        authenticatorData: bufferToB64url(assertion.response.authenticatorData),
+        signature: bufferToB64url(assertion.response.signature),
+        userHandle: assertion.response.userHandle ? bufferToB64url(assertion.response.userHandle) : null,
+      },
+    };
+
+    const verifyResp = await fetch("{% url 'usuarios_web:passkey_auth_verify' %}", {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrftoken},
+      body: JSON.stringify(payload),
+    });
+    const verifyData = await verifyResp.json();
+    if (!verifyResp.ok) throw new Error(verifyData.error || 'Verificación biométrica fallida.');
+
+    window.location.href = "{% url 'usuarios_web:dashboard_accion' %}";
+  } catch (err) {
+    errorBox.textContent = err.message || 'No se pudo completar el inicio de sesión biométrico.';
+    errorBox.classList.remove('d-none');
+  }
+});
+</script>
+{% endblock %}

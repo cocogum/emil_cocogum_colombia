@@ -1,0 +1,625 @@
+.portal-intro {
+    font-size: 1.05rem;
+}
+
+/* Iconos de secciones */
+.section-icon {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 1.3em;
+    vertical-align: middle;
+}
+
+/* Iconos principales de cards */
+.ut-card .card-icon {
+    font-size: 3rem;
+    line-height: 1;
+    opacity: 0.9;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.registro-card .card-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 12px;
+    opacity: 0.9;
+    transition: transform 0.3s ease;
+}
+
+.ut-card:hover .card-icon,
+.registro-card:hover .card-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.ut-card header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.ut-card header .header-content {
+    width: 100%;
+}
+
+.ut-card header h3 {
+    margin: 0 0 8px;
+}
+
+/* Iconos de subcards */
+.subcard-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+    margin-bottom: 6px;
+    opacity: 0.85;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.ut-subcard-link:hover .subcard-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.portal-registros {
+    border: 2px solid #9ad6b2;
+    background: linear-gradient(135deg, #feffff 0%, #f9fffb 100%);
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+}
+
+.portal-registros::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -15%;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(154, 214, 178, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.portal-registros h2 {
+    margin: 0 0 10px;
+    color: #1f7a4a;
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    position: relative;
+}
+
+.registros-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin-top: 24px;
+    position: relative;
+}
+
+.registro-card {
+    border-radius: 20px;
+    padding: 26px 24px 28px;
+    border: 2px solid transparent;
+    box-shadow: 0 8px 24px rgba(31, 122, 74, 0.12);
+    background: linear-gradient(135deg, #fcfffd 0%, #f6fffa 100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    text-align: center;
+}
+
+.registro-card header {
+    margin-top: 0;
+}
+
+.registro-card .card-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.registro-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(31, 122, 74, 0.22);
+}
+
+.registro-card header h3 {
+    margin: 0 0 8px;
+}
+
+.registro-card p {
+    margin: 0 0 12px;
+    color: #244035;
+}
+
+.registro-note {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    border: 1px solid rgba(31, 122, 74, 0.18);
+    margin-bottom: 16px;
+    color: #335246;
+}
+
+.registro-emil {
+    border-color: #f2b233;
+    background: #fff7e6;
+}
+
+.registro-efam {
+    border-color: #35a96b;
+    background: #effaf3;
+}
+
+.registro-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    background: linear-gradient(135deg, #1f7a4a 0%, #2a9960 100%);
+    color: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(31, 122, 74, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.registro-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.registro-btn:hover::before {
+    left: 100%;
+}
+
+.registro-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(31, 122, 74, 0.35);
+    color: #ffffff;
+}
+
+.registro-btn:active {
+    transform: translateY(-1px);
+}
+
+.portal-accesos ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 12px 0 0;
+    display: grid;
+    gap: 8px;
+}
+
+.portal-accesos a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f7f1ff;
+}
+
+.ut-section {
+    border: 2px solid #c8a6ff;
+    background: linear-gradient(135deg, #ffffff 0%, #fdfbff 100%);
+}
+
+.ut-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.ut-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fefcff 100%);
+    border-radius: 20px;
+    padding: 26px 24px;
+    border: 2px solid #c8a6ff;
+    box-shadow: 0 8px 24px rgba(107, 63, 191, 0.12);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ut-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #c8a6ff, #6b3fbf);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.ut-card:hover::before {
+    transform: scaleX(1);
+}
+
+.ut-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(107, 63, 191, 0.2);
+    border-color: #6b3fbf;
+}
+
+.ut-card header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.ut-card header .header-content {
+    width: 100%;
+}
+
+.ut-card header h3 {
+    margin: 0 0 8px;
+    color: #5a2fb3;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.ut-card header p {
+    margin: 0;
+    color: #4b3a75;
+    font-size: 0.95rem;
+}
+
+.ut-subgrid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.ut-subcard {
+    background: linear-gradient(135deg, #f9f5ff 0%, #f3e9ff 100%);
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid rgba(107, 63, 191, 0.15);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 160px;
+}
+
+.ut-subcard::after {
+    content: '→';
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    color: #6b3fbf;
+    font-weight: bold;
+}
+
+.ut-subcard h4 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: #4a2b87;
+    font-weight: 700;
+}
+
+.ut-subcard p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #5a4985;
+    line-height: 1.5;
+}
+
+.ut-subcard-link {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block;
+}
+
+.ut-subcard-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(107, 63, 191, 0.25);
+}
+
+.ut-subcard-link:hover .ut-subcard::after {
+    opacity: 1;
+    right: 12px;
+}
+
+.comercial-section {
+    border: 2px solid #ffd699;
+    background: linear-gradient(135deg, #fffcf7 0%, #fff9f0 100%);
+    margin: 36px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.comercial-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 201, 120, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.comercial-section h2 {
+    margin: 0 0 10px;
+    color: #b36100;
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    position: relative;
+}
+
+.comercial-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin-top: 24px;
+    position: relative;
+}
+
+.comercial-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px 24px 28px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #2b1b0a;
+    border: 2px solid transparent;
+    box-shadow: 0 8px 20px rgba(179, 97, 0, 0.12);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+}
+
+.comercial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.comercial-card:hover::before {
+    opacity: 1;
+}
+
+.comercial-card h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    position: relative;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    opacity: 0.9;
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.comercial-card:hover .card-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.comercial-card p {
+    margin: 0;
+    color: #5c3a14;
+    line-height: 1.6;
+    position: relative;
+}
+
+.comercial-link {
+    margin-top: auto;
+    font-weight: 700;
+    color: #a45300;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+}
+
+.comercial-link::after {
+    content: '→';
+    transition: transform 0.3s ease;
+}
+
+.comercial-card:hover .comercial-link::after {
+    transform: translateX(4px);
+}
+
+.comercial-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(179, 97, 0, 0.25);
+}
+
+.comercial-plan {
+    background: linear-gradient(135deg, #fff3d9 0%, #ffe0b8 100%);
+    border-color: #f2b233;
+}
+
+.comercial-ccv {
+    background: linear-gradient(135deg, #e8f7ff 0%, #d6efff 100%);
+    border-color: #4aa3df;
+}
+
+.comercial-negocios {
+    background: linear-gradient(135deg, #eef2ff 0%, #d9e3ff 100%);
+    border-color: #4f6bdc;
+}
+
+.umac-section {
+    border: 2px solid #9bd0f5;
+    background: linear-gradient(135deg, #f8fcff 0%, #f0f9ff 100%);
+    margin: 36px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.umac-section::before {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    left: -10%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(155, 208, 245, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.umac-section h2 {
+    margin: 0 0 10px;
+    color: #1b6fa8;
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    position: relative;
+}
+
+.umac-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin-top: 24px;
+    position: relative;
+}
+
+.umac-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px 24px 28px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #14324a;
+    border: 2px solid transparent;
+    box-shadow: 0 8px 20px rgba(27, 111, 168, 0.12);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+}
+
+.umac-card h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    position: relative;
+}
+
+.umac-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.umac-card:hover::before {
+    opacity: 1;
+}
+
+.umac-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.umac-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(27, 111, 168, 0.25);
+}
+
+.umac-comercial {
+    background: linear-gradient(135deg, #fff4e5 0%, #ffe6c2 100%);
+    border-color: #f0a645;
+}
+
+.umac-tecnica {
+    background: linear-gradient(135deg, #e8f8ff 0%, #d7f1ff 100%);
+    border-color: #3aa3d5;
+}
+
+.umac-comunal {
+    background: linear-gradient(135deg, #e9f7ee 0%, #d6f0d8 100%);
+    border-color: #4caf50;
+}
+
+@media (max-width: 1100px) {
+    .ut-subgrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .comercial-grid,
+    .umac-grid,
+    .registros-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .comercial-card,
+    .umac-card,
+    .registro-card {
+        min-height: auto;
+    }
+
+    .ut-card {
+        padding: 20px 18px;
+    }
+
+    .ut-card .card-icon {
+        font-size: 2.5rem;
+    }
+
+    .ut-subcard {
+        min-height: auto;
+    }
+
+    .portal-intro {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .comercial-card,
+    .umac-card {
+        padding: 20px 18px 22px;
+    }
+
+    .card-icon {
+        font-size: 2rem;
+    }
+
+    .comercial-card h3,
+    .umac-card h3 {
+        font-size: 1.2rem;
+    }
+}

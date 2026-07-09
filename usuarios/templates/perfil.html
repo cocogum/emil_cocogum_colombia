@@ -1,0 +1,123 @@
+{% extends "emil/base_emil.html" %}
+
+{% block title %}Mi perfil - EMIL{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 640px;">
+  <h2>Mi perfil</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <dl class="row">
+    <dt class="col-sm-4">Usuario</dt>
+    <dd class="col-sm-8">{{ usuario.username }}</dd>
+    <dt class="col-sm-4">Nombre completo</dt>
+    <dd class="col-sm-8">{{ usuario.get_full_name|default:"—" }}</dd>
+    <dt class="col-sm-4">Celular</dt>
+    <dd class="col-sm-8">{{ usuario.celular }}</dd>
+    <dt class="col-sm-4">Correo</dt>
+    <dd class="col-sm-8">{{ usuario.email|default:"—" }}</dd>
+    <dt class="col-sm-4">Tipo de participación</dt>
+    <dd class="col-sm-8">{{ usuario.get_tipo_usuario_display }}</dd>
+  </dl>
+
+  <h4>Biometría (passkeys)</h4>
+  <p class="text-muted">
+    Registra tu huella, Face ID o Windows Hello (según tu dispositivo) como
+    segundo factor. El servidor nunca almacena tu huella o foto: solo una
+    llave pública FIDO2.
+  </p>
+
+  <ul class="list-group mb-3">
+    {% for passkey in passkeys %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ passkey.device_name|default:"Dispositivo" }}</span>
+        <span class="text-muted">registrada {{ passkey.created_at }}</span>
+      </li>
+    {% empty %}
+      <li class="list-group-item text-muted">Aún no tienes biometría registrada.</li>
+    {% endfor %}
+  </ul>
+
+  <button type="button" id="btn-passkey-register" class="btn btn-primary">
+    Registrar huella / Face ID / Windows Hello
+  </button>
+  <div id="passkey-register-error" class="alert alert-danger mt-2 d-none"></div>
+  <div id="passkey-register-ok" class="alert alert-success mt-2 d-none">Biometría registrada correctamente.</div>
+</div>
+
+<script>
+function b64urlToBuffer(value) {
+  const padded = value.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - value.length % 4) % 4);
+  const raw = atob(padded);
+  const buffer = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) buffer[i] = raw.charCodeAt(i);
+  return buffer.buffer;
+}
+
+function bufferToB64url(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let str = '';
+  for (const b of bytes) str += String.fromCharCode(b);
+  return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function getCookie(name) {
+  const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+  return match ? decodeURIComponent(match[2]) : '';
+}
+
+document.getElementById('btn-passkey-register').addEventListener('click', async () => {
+  const errorBox = document.getElementById('passkey-register-error');
+  const okBox = document.getElementById('passkey-register-ok');
+  errorBox.classList.add('d-none');
+  okBox.classList.add('d-none');
+  try {
+    const csrftoken = getCookie('csrftoken');
+    const optsResp = await fetch("{% url 'usuarios_web:passkey_register_options' %}", {
+      method: 'POST',
+      headers: {'X-CSRFToken': csrftoken},
+    });
+    const opts = await optsResp.json();
+    if (!optsResp.ok) throw new Error(opts.error || 'No se pudo iniciar el registro biométrico.');
+
+    const publicKey = {
+      ...opts,
+      challenge: b64urlToBuffer(opts.challenge),
+      user: {...opts.user, id: b64urlToBuffer(opts.user.id)},
+      excludeCredentials: (opts.excludeCredentials || []).map((c) => ({...c, id: b64urlToBuffer(c.id)})),
+    };
+    const credential = await navigator.credentials.create({publicKey});
+
+    const payload = {
+      id: credential.id,
+      rawId: bufferToB64url(credential.rawId),
+      type: credential.type,
+      response: {
+        clientDataJSON: bufferToB64url(credential.response.clientDataJSON),
+        attestationObject: bufferToB64url(credential.response.attestationObject),
+        transports: credential.response.getTransports ? credential.response.getTransports() : [],
+      },
+    };
+
+    const verifyResp = await fetch("{% url 'usuarios_web:passkey_register_verify' %}", {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrftoken},
+      body: JSON.stringify(payload),
+    });
+    const verifyData = await verifyResp.json();
+    if (!verifyResp.ok) throw new Error(verifyData.error || 'No se pudo verificar la biometría.');
+
+    okBox.classList.remove('d-none');
+    setTimeout(() => window.location.reload(), 1200);
+  } catch (err) {
+    errorBox.textContent = err.message || 'No se pudo completar el registro biométrico.';
+    errorBox.classList.remove('d-none');
+  }
+});
+</script>
+{% endblock %}

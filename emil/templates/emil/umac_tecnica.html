@@ -1,0 +1,16 @@
+{% extends 'emil/base_emil.html' %}
+
+{% block title %}EMIL · UMAC Técnica{% endblock %}
+{% block hero_title %}UMAC Técnica{% endblock %}
+{% block hero_subtitle %}<span class="hero-subtitle-pill">Soporte técnico y procesos productivos</span>{% endblock %}
+
+{% block content %}
+<section>
+    <h2>UMAC Técnica</h2>
+    <p>Asistencia técnica, mejora de procesos y acompañamiento productivo.</p>
+    <div class="registro-note">
+        <small>Próximamente se listarán los anuncios y servicios técnicos de la EMIL.</small>
+    </div>
+    <a class="registro-btn" href="{{ emprodem_umac_url|default:'#' }}">Ir a UMAC de la EMPRODEM</a>
+</section>
+{% endblock %}

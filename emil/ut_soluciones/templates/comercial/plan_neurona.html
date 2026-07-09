@@ -1,0 +1,365 @@
+{% extends 'emil/base_emil.html' %}
+{% load static %}
+
+{% block title %}Plan Neurona - {{ categoria_nombre|default:"Catálogo" }} - EMIL {{ emil.nombre }}{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'emil/plan_neurona_grid.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="hero-plan-neurona mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <img src="{% static 'images/iconos/neurona.webp' %}" alt="Plan Neurona" class="neurona-icon">
+                </div>
+                <div class="col-md-10">
+                    <h1 class="display-4 fw-bold text-violeta">Plan Neurona EMIL</h1>
+                    <p class="lead">Sistema inteligente de planificación productiva y comercialización para la comunidad</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="row mb-5">
+        <div class="col-md-3 col-6 mb-3">
+            <div class="stat-card stat-ofertas">
+                <div class="stat-icon">🛍️</div>
+                <div class="stat-numero">{{ total_productos|default:"0" }}</div>
+                <div class="stat-label">Productos Disponibles</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 mb-3">
+            <div class="stat-card stat-asesores">
+                <div class="stat-icon">👨‍💼</div>
+                <div class="stat-numero">{{ total_asesores|default:"0" }}</div>
+                <div class="stat-label">Asesores Activos</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 mb-3">
+            <div class="stat-card stat-productores">
+                <div class="stat-icon">👨‍🌾</div>
+                <div class="stat-numero">{{ total_productores|default:"0" }}</div>
+                <div class="stat-label">Productores Registrados</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 mb-3">
+            <div class="stat-card stat-ahorro">
+                <div class="stat-icon">💰</div>
+                <div class="stat-numero">{{ ahorro_promedio|default:"15" }}%</div>
+                <div class="stat-label">Ahorro Promedio</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cómo Funciona -->
+    <section class="mb-5">
+        <h2 class="text-center mb-4 text-violeta"><strong>¿Cómo Funciona el Plan Neurona?</strong></h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="role-card role-asesor">
+                    <div class="role-icon">👨‍💼</div>
+                    <h3 class="role-title">Asesores</h3>
+                    <p class="role-description">Coordinan y gestionan las necesidades de la comunidad, conectando productores con compradores.</p>
+                    <ul class="role-benefits">
+                        <li>✓ Gestión de catálogos</li>
+                        <li>✓ Coordinación de pedidos</li>
+                        <li>✓ Atención personalizada</li>
+                        <li>✓ Reportes de ventas</li>
+                    </ul>
+                    <a href="/soluciones/comercial/plan-neurona/asesores/" class="btn btn-role btn-asesor">Ver Asesores</a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="role-card role-productor">
+                    <div class="role-icon">👨‍🌾</div>
+                    <h3 class="role-title">Productores</h3>
+                    <p class="role-description">Ofrecen sus productos directamente, eliminando intermediarios y mejorando márgenes.</p>
+                    <ul class="role-benefits">
+                        <li>✓ Publicación de productos</li>
+                        <li>✓ Precios competitivos</li>
+                        <li>✓ Venta directa</li>
+                        <li>✓ Control de inventario</li>
+                    </ul>
+                    <a href="/soluciones/comercial/plan-neurona/productores/" class="btn btn-role btn-productor">Ver Productores</a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="role-card role-productos">
+                    <div class="role-icon">📦</div>
+                    <h3 class="role-title">Productos</h3>
+                    <p class="role-description">Catálogo completo de productos y servicios disponibles en el Plan Neurona de esta comunidad.</p>
+                    <ul class="role-benefits">
+                        <li>✓ Catálogo organizado</li>
+                        <li>✓ Mejores precios</li>
+                        <li>✓ Productos locales</li>
+                        <li>✓ Calidad garantizada</li>
+                    </ul>
+                    <a href="/soluciones/comercial/plan-neurona/productos/" class="btn btn-role btn-productos">Ver Productos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'emil:portal' %}">Portal EMIL</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'emil:centro-comercial-virtual' %}">Centro Comercial Virtual</a></li>
+            <li class="breadcrumb-item active">Plan Neurona - {{ categoria_nombre|default:"Catálogo" }}</li>
+        </ol>
+    </nav>
+    
+    <!-- Información de Página -->
+    <div class="alert alert-violeta">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <strong>📄 Página {{ pagina_actual|default:"1" }}</strong> - 16 productos por página
+            </div>
+            <div class="col-md-6 text-end">
+                <span class="badge badge-violeta">Total: {{ total_productos|default:"0" }} productos</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Grid de Productos 4x4 -->
+    <div class="section-card">
+        <!-- Fila A -->
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">A1</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto A1</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición A1. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">A2</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto A2</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición A2. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">A3</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto A3</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición A3. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">A4</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto A4</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición A4. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fila B -->
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">B1</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto B1</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición B1. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">B2</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto B2</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición B2. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">B3</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto B3</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición B3. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">B4</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto B4</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición B4. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fila C -->
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">C1</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto C1</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición C1. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">C2</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto C2</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición C2. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">C3</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto C3</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición C3. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">C4</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto C4</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición C4. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fila D -->
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">D1</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto D1</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición D1. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">D2</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto D2</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición D2. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">D3</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto D3</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición D3. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <div class="producto-card">
+                    <span class="producto-posicion">D4</span>
+                    <img src="{% static 'images/placeholder-product.jpg' %}" alt="Producto" class="producto-imagen" onerror="this.src='https://via.placeholder.com/300x180/c8a6ff/ffffff?text=Producto'">
+                    <h5 class="producto-titulo">Producto D4</h5>
+                    <div class="producto-precio">$0.000</div>
+                    <p class="producto-descripcion">Descripción del producto en posición D4. Aquí va información breve y atractiva.</p>
+                    <div class="producto-vendedor">👤 Vendedor EMIL</div>
+                    <button class="btn-ver-producto">Ver Detalles</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Paginación -->
+    <div class="paginacion-productos">
+        <h6 class="mb-3">📄 Navegación de Páginas</h6>
+        <div class="d-flex justify-content-center flex-wrap">
+            <a href="#" class="btn-pagina">← Anterior</a>
+            <a href="#" class="btn-pagina active">1</a>
+            <a href="#" class="btn-pagina">2</a>
+            <a href="#" class="btn-pagina">3</a>
+            <a href="#" class="btn-pagina">4</a>
+            <a href="#" class="btn-pagina">5</a>
+            <span class="mx-2">...</span>
+            <a href="#" class="btn-pagina">{{ total_paginas|default:"8" }}</a>
+            <a href="#" class="btn-pagina">Siguiente →</a>
+        </div>
+        <div class="mt-3 text-muted">
+            <small>Mostrando 16 productos de {{ total_productos|default:"0" }} totales ({{ total_paginas|default:"0" }} páginas)</small>
+        </div>
+    </div>
+    
+    <!-- Botones de Acción -->
+    <div class="mt-4 text-center">
+        <a href="{% url 'emil:centro-comercial-virtual' %}" class="btn btn-outline-secondary me-2">
+            ← Volver al Centro Comercial Virtual
+        </a>
+        <a href="#" class="btn btn-plan-neurona">
+            📢 Publicar Producto en Plan Neurona
+        </a>
+    </div>
+</div>
+{% endblock %}

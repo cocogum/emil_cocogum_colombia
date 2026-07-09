@@ -1,0 +1,184 @@
+{% extends 'emil/base_emil.html' %}
+{% load static %}
+
+{% block title %}{{ categoria_nombre }} - Centro de Negocios EMIL{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'emil/portal_emil.css' %}" rel="stylesheet" />
+<link href="{% static 'emil/plan_neurona_grid.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="hero-plan-neurona mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    {% if categoria_icono %}
+                        <img src="{% static categoria_icono %}" alt="{{ categoria_nombre }}" style="width: 100px; height: auto;">
+                    {% else %}
+                        <div style="font-size: 5rem;">💼</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-10">
+                    <h1 class="display-4 fw-bold text-violeta">{{ categoria_nombre }}</h1>
+                    <p class="lead">Oportunidades de negocio en {{ categoria_nombre|lower }}</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'emil:portal' %}">Portal EMIL</a></li>
+                            <li class="breadcrumb-item"><a href="{% url 'emil:centro-negocios' %}">Centro de Negocios</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ categoria_nombre }}</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Oportunidades de Negocio -->
+    <section class="mb-5">
+        <h2 class="text-center mb-4 text-violeta"><strong>Oportunidades Disponibles</strong></h2>
+        
+        {% if oportunidades %}
+        <div class="row">
+            {% for oportunidad in oportunidades %}
+            <div class="col-md-6 mb-4">
+                <div class="negocio-card">
+                    <div class="negocio-header">
+                        <h3 class="negocio-titulo">{{ oportunidad.titulo }}</h3>
+                        <span class="badge" style="background: #6b3fbf;">{{ oportunidad.tipo|default:'Oportunidad' }}</span>
+                    </div>
+                    <div class="negocio-body">
+                        <p class="negocio-descripcion">{{ oportunidad.descripcion }}</p>
+                        
+                        {% if oportunidad.monto_inversion %}
+                        <div class="negocio-monto">
+                            <strong>Inversión estimada:</strong> ${{ oportunidad.monto_inversion|floatformat:0 }}
+                        </div>
+                        {% endif %}
+                        
+                        <div class="negocio-meta">
+                            <small class="text-muted">
+                                <i class="bi bi-building"></i> {{ oportunidad.empresa|default:'EMIL' }}
+                            </small>
+                            {% if oportunidad.ubicacion %}
+                            <small class="text-muted ms-3">
+                                <i class="bi bi-geo-alt"></i> {{ oportunidad.ubicacion }}
+                            </small>
+                            {% endif %}
+                        </div>
+                        
+                        <a href="#" class="btn btn-role mt-3" style="background: #6b3fbf; color: white; width: 100%;">
+                            Ver Detalles
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Paginación -->
+        {% if is_paginated %}
+        <nav aria-label="Paginación de oportunidades">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+                </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="alert alert-info text-center">
+            <h5>💼 Aún no hay oportunidades en esta categoría</h5>
+            <p class="mb-0">Próximamente encontrarás oportunidades de negocio en {{ categoria_nombre|lower }}.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- Botón de regreso -->
+    <div class="text-center mt-4 mb-5">
+        <a href="{% url 'emil:centro-negocios' %}" class="btn btn-outline-secondary">
+            ← Volver a Centro de Negocios
+        </a>
+    </div>
+</div>
+
+<style>
+.negocio-card {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.negocio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(107, 63, 191, 0.15);
+    border-color: #c8a6ff;
+}
+
+.negocio-header {
+    background: linear-gradient(135deg, #f3e9ff 0%, #e8d5ff 100%);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.negocio-titulo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #6b3fbf;
+    margin: 0;
+    flex: 1;
+}
+
+.negocio-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.negocio-descripcion {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.negocio-monto {
+    background: #f0f9ff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    color: #0369a1;
+}
+
+.negocio-meta {
+    padding-top: 15px;
+    border-top: 1px solid #e0e0e0;
+    margin-bottom: 15px;
+}
+</style>
+{% endblock %}

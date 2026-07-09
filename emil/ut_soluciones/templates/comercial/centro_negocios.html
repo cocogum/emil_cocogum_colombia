@@ -1,0 +1,121 @@
+{% extends 'emil/base_emil.html' %}
+{% load static %}
+
+{% block title %}Centro de Negocios - {{ emil_nombre|default:'EMIL' }}{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'emil/portal_emil.css' %}" rel="stylesheet" />
+<link href="{% static 'emil/plan_neurona_grid.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="hero-plan-neurona mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <div style="font-size: 5rem;">💼</div>
+                </div>
+                <div class="col-md-10">
+                    <h1 class="display-4 fw-bold text-violeta">Centro de Negocios</h1>
+                    <p class="lead">Oportunidades comerciales y alianzas estratégicas para la comunidad</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Descripción -->
+    <section class="mb-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="text-violeta mb-4">Conecta y Crece con la Red Comercial</h2>
+                <p class="lead">El Centro de Negocios es el espacio donde las EFAM, productores y emprendedores pueden encontrar oportunidades de negocio, establecer alianzas comerciales y acceder a servicios empresariales especializados.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios del Centro de Negocios -->
+    <section class="mb-5">
+        <h2 class="text-center mb-4 text-violeta"><strong>Servicios Disponibles</strong></h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="stat-card" style="background: linear-gradient(135deg, #f3e9ff 0%, #e8d5ff 100%);">
+                    <div class="stat-icon" style="font-size: 3rem;">🤝</div>
+                    <h3 class="stat-title">Alianzas Comerciales</h3>
+                    <p class="stat-description">Encuentra socios estratégicos y establece acuerdos comerciales beneficiosos</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="stat-card" style="background: linear-gradient(135deg, #e9f3ff 0%, #d5e8ff 100%);">
+                    <div class="stat-icon" style="font-size: 3rem;">📊</div>
+                    <h3 class="stat-title">Asesoría Empresarial</h3>
+                    <p class="stat-description">Accede a consultoría en gestión, mercadeo y desarrollo empresarial</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="stat-card" style="background: linear-gradient(135deg, #fff3e9 0%, #ffe8d5 100%);">
+                    <div class="stat-icon" style="font-size: 3rem;">💰</div>
+                    <h3 class="stat-title">Oportunidades de Inversión</h3>
+                    <p class="stat-description">Descubre proyectos de inversión y opciones de financiamiento</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías de Negocios -->
+    {% if centro_negocios_categorias %}
+    <section class="mb-5">
+        <h2 class="text-center mb-4 text-violeta"><strong>Sectores Comerciales</strong></h2>
+        <p class="text-center mb-4">Explora oportunidades de negocio organizadas por sector</p>
+        <div class="row">
+            {% for categoria in centro_negocios_categorias %}
+            <div class="col-md-4 col-sm-6 mb-4">
+                <a href="/soluciones/comercial/negocios/{{ categoria.slug }}/" class="text-decoration-none">
+                    <div class="role-card" style="border-color: #c8a6ff;">
+                        <div class="role-icon">
+                            {% if categoria.icono %}
+                                <img src="{% static categoria.icono %}" alt="{{ categoria.nombre }}" style="width: 80px; height: auto;">
+                            {% else %}
+                                <span style="font-size: 3rem;">💼</span>
+                            {% endif %}
+                        </div>
+                        <h3 class="role-title">{{ categoria.nombre }}</h3>
+                        <p class="role-description">Oportunidades de negocio en {{ categoria.nombre|lower }}</p>
+                        <div class="btn btn-role" style="background: #6b3fbf; color: white;">
+                            Ver Oportunidades
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Cómo Participar -->
+    <section class="mb-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="alert" style="background: linear-gradient(135deg, #f3e9ff 0%, #e8d5ff 100%); border: 2px solid #c8a6ff;">
+                    <h5 class="text-violeta">💡 ¿Cómo Participar?</h5>
+                    <ol class="mb-0">
+                        <li>Explora las categorías de negocio que te interesen</li>
+                        <li>Contacta con la EMPRODEM de tu región para registrar tu propuesta</li>
+                        <li>Participa en ruedas de negocio y eventos comerciales</li>
+                        <li>Establece alianzas y haz crecer tu negocio</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botón de regreso -->
+    <div class="text-center mt-4 mb-5">
+        <a href="{% url 'emil:portal' %}" class="btn btn-outline-secondary">
+            ← Volver al Portal EMIL
+        </a>
+    </div>
+</div>
+{% endblock %}
+

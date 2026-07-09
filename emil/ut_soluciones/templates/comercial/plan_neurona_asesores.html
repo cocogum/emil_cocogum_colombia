@@ -1,0 +1,68 @@
+{% extends 'emil/base_emil.html' %}
+{% load static %}
+
+{% block title %}Asesores - Plan Neurona - EMIL{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'emil/plan_neurona_grid.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'emil:portal' %}">Portal EMIL</a></li>
+            <li class="breadcrumb-item"><a href="/soluciones/comercial/plan-neurona/">Plan Neurona</a></li>
+            <li class="breadcrumb-item active">Asesores</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="hero-plan-neurona mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <div class="role-icon">👨‍💼</div>
+                </div>
+                <div class="col-md-10">
+                    <h1 class="display-4 fw-bold text-violeta">Asesores Plan Neurona</h1>
+                    <p class="lead">Coordinadores y gestores de la comunidad</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listado de Asesores -->
+    <div class="row">
+        {% for asesor in asesores %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="role-card role-asesor">
+                <div class="role-icon" style="font-size: 3rem;">👨‍💼</div>
+                <h3 class="role-title">{{ asesor.nombre|default:"Asesor" }}</h3>
+                <p class="role-description">{{ asesor.descripcion|default:"Asesor del Plan Neurona" }}</p>
+                <div class="text-muted mb-3">
+                    <small>📧 {{ asesor.email|default:"N/A" }}</small><br>
+                    <small>📱 {{ asesor.telefono|default:"N/A" }}</small>
+                </div>
+                <a href="#" class="btn btn-role btn-asesor">Contactar</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <h4>No hay asesores registrados aún</h4>
+                <p>Pronto se agregarán asesores para esta comunidad.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Botón de regreso -->
+    <div class="text-center mt-4">
+        <a href="/soluciones/comercial/plan-neurona/" class="btn btn-outline-secondary">
+            ← Volver al Plan Neurona
+        </a>
+    </div>
+</div>
+{% endblock %}
